@@ -1,0 +1,9 @@
+{
+ "n_snapshots": 1,
+ "current_rows": 35612058,
+ "first_snapshot_id": 7607330780480397555,
+ "rows_at_first_snapshot": 35612058,
+ "time_travel_works": true,
+ "schema_evolution_added_tip_pct": true,
+ "n_columns_after_evolution": 23
+}

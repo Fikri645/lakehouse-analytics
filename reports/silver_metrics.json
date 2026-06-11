@@ -1,0 +1,10 @@
+{
+ "rows_raw": 38310226,
+ "rows_after_dedup_quality": 35612199,
+ "rows_silver_written": 35612058,
+ "rows_dropped": 2698027,
+ "drop_pct": 7.04,
+ "wall_seconds": 202.9,
+ "rows_per_sec": 188844,
+ "partitions": 12
+}
