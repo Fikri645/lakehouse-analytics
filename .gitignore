@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+lake/
+reports/*.parquet
+.env
+*-key.json
+gcp-key.json
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+logs_*.log
