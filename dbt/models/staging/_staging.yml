@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_fct_daily_zone
+    description: Spark gold fact (date x pickup-zone), read from lake/gold.
+    columns:
+      - name: pickup_date
+        tests: [not_null]
+      - name: pulocationid
+        tests: [not_null]
+      - name: n_trips
+        tests: [not_null]
+  - name: stg_agg_daily
+  - name: stg_agg_hourly
+  - name: stg_agg_payment

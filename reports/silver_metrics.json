@@ -4,7 +4,7 @@
  "rows_silver_written": 35612058,
  "rows_dropped": 2698027,
  "drop_pct": 7.04,
- "wall_seconds": 202.9,
- "rows_per_sec": 188844,
+ "wall_seconds": 163.4,
+ "rows_per_sec": 234445,
  "partitions": 12
 }

@@ -49,6 +49,11 @@ services:
     ports:
       - "9001:9001"   # console
       - "9000:9000"   # S3 API
+    # persist the warehouse across restarts via a NAMED volume — a Windows
+    # host bind-mount silently fails to persist MinIO buckets (POSIX vs the
+    # Docker Desktop 9p/virtiofs layer); a named volume lives on the VM's ext4.
+    volumes:
+      - minio-data:/data
     command: ["server", "/data", "--console-address", ":9001"]
 
   mc:
@@ -68,3 +73,6 @@ services:
       echo 'BUCKET READY';
       tail -f /dev/null
       "
+
+volumes:
+  minio-data:

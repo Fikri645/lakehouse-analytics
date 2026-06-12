@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_zone
+    columns:
+      - name: location_id
+        tests: [not_null, unique]
+  - name: dim_payment
+    columns:
+      - name: payment_type
+        tests: [not_null, unique]
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [not_null, unique]
+
+  - name: fct_trips_daily
+    description: Published date x zone fact, joined to the zone dimension.
+    columns:
+      - name: pickup_date
+        tests: [not_null]
+      - name: pulocationid
+        tests:
+          - not_null
+          # referential integrity: every pickup zone exists in dim_zone
+          - relationships:
+              to: ref('dim_zone')
+              field: location_id
+      - name: n_trips
+        tests: [not_null]
+      - name: total_revenue
+        tests: [not_null]
+
+  - name: mart_payment_mix
+    columns:
+      - name: payment_name
+        tests:
+          - accepted_values:
+              values: ['Credit card', 'Cash', 'No charge', 'Dispute',
+                       'Unknown', 'Voided trip']

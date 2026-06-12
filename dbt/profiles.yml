@@ -1,0 +1,11 @@
+# dbt-duckdb profile. The gold Parquet marts (Spark output) are read directly
+# from lake/gold via DuckDB; the warehouse file is a local DuckDB database.
+nyc_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../lake/warehouse.duckdb"
+      threads: 4
+      extensions:
+        - parquet
