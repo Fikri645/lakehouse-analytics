@@ -32,8 +32,22 @@ with no data rewrite → 23 columns). Things a plain Parquet lake cannot do. ✅
 count at **76,760 → 76,760** (the `where pickup_date > max` guard prevents
 double-loading). ✅
 
-## T5 — Cloud warehouse + BI
-_Phase 4: gold marts → BigQuery free tier → live Looker Studio dashboard._
+## T5 — Cloud warehouse + BI ✅
+The 5 gold marts are **live in BigQuery** (`streaming-fraud.lakehouse`, free
+tier — hundreds of rows each). Verified by querying the warehouse directly:
+
+| Insight (full-year 2023, from BigQuery) | Value |
+|:--|--:|
+| Total revenue | **$1,030.3 M** |
+| Total trips | 35.6 M |
+| Busiest pickup zone | **JFK Airport** (1.89 M trips) |
+| Then | Upper East Side South (1.70 M), Midtown Center (1.68 M) |
+| Busiest hour | **18:00** (2.52 M trips) |
+
+**BI:** Looker Studio dashboard on the BigQuery marts (daily-revenue trend,
+zone-demand table, payment mix, hour×day heatmap). One-click connect via the
+Linking API URL in [deploy/LOOKER.md](../deploy/LOOKER.md); a self-hosted
+Metabase profile is in `docker-compose.yml` as the alternative.
 
 ## War stories (the real-world friction)
 1. **`sleep infinity` override** killed the spark image (its entrypoint
