@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install deps
+        run: pip install requests pandas pyarrow duckdb flake8 pytest
+      - name: Lint
+        run: flake8 src tests airflow --max-line-length=100
+      - name: Unit tests (DuckDB quality contract — no Spark needed)
+        run: pytest tests/ -v
+      - name: Airflow DAG syntax
+        run: python -m py_compile airflow/dags/lakehouse_dag.py
